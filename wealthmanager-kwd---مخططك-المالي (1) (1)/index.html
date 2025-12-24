@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>WealthManager KWD</title>
+    
+    <!-- Mobile App Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="WealthManager">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+      body {
+        font-family: 'Tajawal', sans-serif;
+        background-color: #f8fafc;
+        -webkit-tap-highlight-color: transparent;
+      }
+      /* Prevent text selection on long press to feel more like an app */
+      .no-select {
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      
+      /* Print Styles for PDF Export */
+      @media print {
+        @page {
+          margin: 1.5cm;
+          size: A4;
+        }
+        
+        aside, nav, button, .no-print, footer {
+          display: none !important;
+        }
+        
+        html, body {
+          background-color: white !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          height: auto !important;
+          overflow: visible !important;
+          direction: rtl !important;
+          color: black !important;
+        }
+
+        #root, .layout-wrapper {
+          padding: 0 !important;
+          margin: 0 !important;
+          display: block !important;
+        }
+
+        main {
+          padding: 0 !important;
+          margin: 0 !important;
+          width: 100% !important;
+          max-width: none !important;
+          display: block !important;
+        }
+
+        .print-only {
+          display: block !important;
+        }
+
+        .card {
+          border: 1px solid #f1f5f9 !important;
+          box-shadow: none !important;
+          break-inside: avoid;
+          margin-bottom: 2rem;
+          padding: 1.5rem !important;
+          border-radius: 12px !important;
+        }
+
+        table {
+          width: 100% !important;
+          border-collapse: collapse !important;
+        }
+        
+        th, td {
+          border-bottom: 1px solid #f1f5f9 !important;
+          padding: 12px 8px !important;
+        }
+
+        h1, h2, h3 {
+          color: black !important;
+          margin-bottom: 1rem !important;
+        }
+
+        /* Ensure Recharts show up in print */
+        .recharts-responsive-container {
+          width: 100% !important;
+          height: 300px !important;
+        }
+      }
+      
+      .print-only {
+        display: none;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #e2e8f0;
+        border-radius: 10px;
+      }
+
+      /* html2pdf tweaks */
+      .html2pdf__page-break {
+        display: block;
+        height: 1px;
+        page-break-before: always;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "recharts": "https://esm.sh/recharts@^3.6.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
